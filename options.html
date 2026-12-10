@@ -1,0 +1,61 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>Area to SVG – Options</title>
+  <style>
+    body { font: 14px/1.5 system-ui, sans-serif; margin: 24px; max-width: 520px; color: #222; }
+    h1 { font-size: 18px; margin: 0 0 16px; }
+    label { display: block; margin: 14px 0 4px; font-weight: 600; }
+    select, input[type=range] { width: 100%; }
+    .hint { color: #666; font-size: 12px; margin-top: 2px; }
+    .check { display: flex; gap: 8px; align-items: center; font-weight: 600; margin-top: 18px; }
+    #saved { color: #16a34a; font-size: 12px; height: 18px; margin-top: 16px; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #1f1f23; color: #eee; }
+      .hint { color: #a1a1aa; }
+    }
+  </style>
+</head>
+<body>
+  <h1>Area to SVG</h1>
+
+  <label for="clipboard">Copy to clipboard as</label>
+  <select id="clipboard">
+    <option value="file">SVG file — pastes into Obsidian as an .svg attachment (default, needs the helper)</option>
+    <option value="image">PNG image — pastes as a picture, no helper needed</option>
+    <option value="svg">SVG code — pastes as inline SVG markup</option>
+  </select>
+  <div class="hint">The other one is always a button away in the toast that appears after a capture.</div>
+
+  <label for="mode">Downloaded SVG</label>
+  <select id="mode">
+    <option value="vector">Vector — real SVG text, boxes and icons (default)</option>
+    <option value="image">Screenshot — pixel-perfect picture inside an SVG</option>
+  </select>
+  <div class="hint">Hold Shift when you let go of the mouse to use the other kind for one capture.</div>
+
+  <label for="format">Image format inside a screenshot SVG</label>
+  <select id="format">
+    <option value="png">PNG — lossless, best for text and UI (default)</option>
+    <option value="webp">WebP — much smaller, near-lossless</option>
+    <option value="jpeg">JPEG — smallest, best for photos</option>
+  </select>
+  <div class="hint">The SVG is pasted into your note as text, so smaller images keep notes lighter.</div>
+
+  <label for="quality">Quality (WebP / JPEG): <span id="qval"></span></label>
+  <input id="quality" type="range" min="0.5" max="1" step="0.01" />
+
+  <label for="resolution">Resolution</label>
+  <select id="resolution">
+    <option value="native">Native — sharp on high-DPI screens (default)</option>
+    <option value="1x">1× — CSS pixels, about 4× smaller on a 2× display</option>
+  </select>
+
+  <label class="check"><input id="autoDownload" type="checkbox" /> Also download a .svg file every time</label>
+  <div class="hint">Handy if you prefer dragging files into Obsidian as attachments.</div>
+
+  <div id="saved"></div>
+  <script src="options.js"></script>
+</body>
+</html>
